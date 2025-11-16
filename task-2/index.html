@@ -41,6 +41,13 @@
 
 <script type="text/babel">
   const container = document.getElementById('root');
+  const catalogList = [
+    "Ветеринарное оборудование", "Иммуно-хроматографические анализаторы", "Электрокардиографы ветеринарные",
+    "Электрокардиографы ветеринарные", "Биохимические анализаторы", "Гематологические анализаторы",
+    "Коагулометры", "Экспресс-диагностика", "Терапия и хирургия",
+    "Функциональная диагностика", "Рентген аппараты для ветеринарии"
+  ];
+
 
   const Header = () => {
     return (
@@ -168,8 +175,40 @@
     );
   }
 
+  const Sidebar = ({catalogListOfNames}) => {
+
+    return (
+      <aside className="sidebar">
+        <nav className="catalog">
+          <h3 className="catalog-title">Каталог Оборудования</h3>
+          <ul className="catalog-menu">
+            {catalogListOfNames.map((catalog, index) => (
+              <li key={index} className="catalog-item" >
+                <a
+                  href="#"
+                  className="catalog-link"
+                >{catalog}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    );
+  };
+
   const content = (
-    <Header />
+    <>
+      <Header />
+
+      <div className="content-block container">
+        <h1 className="content-title">Ветеринарное оборудование</h1>
+        <div className="content">
+          <Sidebar catalogListOfNames={catalogList} />
+        </div>
+      </div>
+    </>
+
   );
 
   ReactDOM.render(content, container);
