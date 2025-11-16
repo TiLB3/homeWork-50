@@ -47,6 +47,44 @@
     "Коагулометры", "Экспресс-диагностика", "Терапия и хирургия",
     "Функциональная диагностика", "Рентген аппараты для ветеринарии"
   ];
+  const cardsList = [
+    {
+      cardTitleName: "Автоматический гематологический анализатор DF50 Vet",
+      price: 64000,
+      enabled: "в наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+    {
+      cardTitleName: "Газовая станция Longfian JAY-800",
+      price: 55000,
+      enabled: "в наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+    {
+      cardTitleName: "Автоматический гематологический анализатор DH36 Vet",
+      price: 684000,
+      enabled: "в наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+    {
+      cardTitleName: "Ветеринарный монитор пациента OSBC-12",
+      price: 6500,
+      enabled: "нет наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+    {
+      cardTitleName: "Автоматический гематологический анализатор DF50 Vet",
+      price: 14000,
+      enabled: "нет наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+    {
+      cardTitleName: "Автоматический гематологический анализатор DF50 Vet",
+      price: 34000,
+      enabled: "в наличии",
+      img: "source/uploads/photo-1.jpg"
+    },
+  ];
 
 
   const Header = () => {
@@ -176,14 +214,16 @@
   }
 
   const Sidebar = ({catalogListOfNames}) => {
-
     return (
       <aside className="sidebar">
         <nav className="catalog">
           <h3 className="catalog-title">Каталог Оборудования</h3>
           <ul className="catalog-menu">
             {catalogListOfNames.map((catalog, index) => (
-              <li key={index} className="catalog-item" >
+              <li
+                key={index}
+                className="catalog-item"
+              >
                 <a
                   href="#"
                   className="catalog-link"
@@ -197,6 +237,46 @@
     );
   };
 
+  const Card = ({cardTitleName, price, enabled, img}) => {
+    return (
+      <div className="card">
+        <div className="card-photo">
+          <img
+            src={img}
+            alt=""
+            width="170"
+            height="170"
+          />
+        </div>
+        <div className="card-info">
+          <div className="card-top">
+            <strong className="category">Автоматические анализаторы</strong>
+            <a
+              href="#"
+              className="card-title"
+            >{cardTitleName}
+            </a>
+          </div>
+          <div className="card-bottom">
+            <p className="price">{price}<span>₽</span></p>
+            <div className="card-stock">
+              <span className="in-stock">{enabled}</span>
+              <button
+                className="btn-cart"
+                type="button"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <button
+          className="checked"
+          type="button"
+        >Отметить
+        </button>
+      </div>
+    );
+  }
+
   const content = (
     <>
       <Header />
@@ -205,8 +285,27 @@
         <h1 className="content-title">Ветеринарное оборудование</h1>
         <div className="content">
           <Sidebar catalogListOfNames={catalogList} />
+          <main className="main-column">
+            <a
+              href="#"
+              className="order-link"
+            >Оформить заказ
+            </a>
+            <div className="cards">
+              {cardsList.map((card, index) => (
+                <Card
+                  key={index}
+                  cardTitleName={card.cardTitleName}
+                  price={card.price}
+                  enabled={card.enabled}
+                  img={card.img}
+                ></Card>
+              ))}
+            </div>
+          </main>
         </div>
       </div>
+
     </>
 
   );
