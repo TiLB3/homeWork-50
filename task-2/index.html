@@ -277,10 +277,24 @@
     );
   }
 
+  const Footer = ({logo,logoName}) => {
+    return (
+      <footer className="footer-bottom">
+        <div className="container footer-b">
+          <p className="footer-rights-info">2014-2021 Компания ООО “ДИАКОН-ВЕТ” Все права защищены</p>
+          <div className="footer-logo">
+            <a target="_blank" href="#" className="footer-logo-link">
+              <img src={logo} alt={logoName}/>
+            </a>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
   const content = (
     <>
       <Header />
-
       <div className="content-block container">
         <h1 className="content-title">Ветеринарное оборудование</h1>
         <div className="content">
@@ -305,7 +319,7 @@
           </main>
         </div>
       </div>
-
+      <Footer logo={"source/images/footer-logo.png"} logoName={"Восемь Планет"} />
     </>
 
   );
